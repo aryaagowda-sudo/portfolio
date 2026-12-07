@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { AnimatePresence, MotionConfig } from 'framer-motion'
+import { Analytics } from '@vercel/analytics/react'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import CustomCursor from './components/CustomCursor'
@@ -35,6 +36,7 @@ export default function App() {
         </AnimatePresence>
 
         <Footer />
+        <Analytics />
       </div>
     </MotionConfig>
   )
