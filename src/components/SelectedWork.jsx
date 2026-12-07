@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { GitHubIcon } from './BrandIcons'
 import { PROJECTS } from '../data/projects'
+import { trackConversionEvent } from '../lib/analytics'
 import ProjectPreview from './ProjectPreview'
 
 function ProjectCard({ project, index }) {
@@ -71,6 +72,7 @@ function ProjectCard({ project, index }) {
         <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#292929] pt-5">
           <Link
             to={`/work/${project.slug}`}
+            onClick={() => trackConversionEvent('case_study_open', { project: project.slug })}
             className="inline-flex items-center gap-2 text-sm font-medium text-white transition-colors hover:text-[#E5E5E5]"
           >
             <span>Case Study</span>
@@ -85,6 +87,7 @@ function ProjectCard({ project, index }) {
               href={project.githubUrl}
               target="_blank"
               rel="noreferrer"
+              onClick={() => trackConversionEvent('github_click', { project: project.slug })}
               aria-label={`${project.title} GitHub repository`}
               className="inline-flex items-center gap-1.5 font-mono text-xs text-[#929292] transition-colors hover:text-white"
             >
@@ -97,6 +100,7 @@ function ProjectCard({ project, index }) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noreferrer"
+                onClick={() => trackConversionEvent('live_demo_click', { project: project.slug })}
                 aria-label={`${project.title} live demo`}
                 className="inline-flex items-center gap-1 font-mono text-xs text-white transition-colors hover:text-[#E5E5E5]"
               >

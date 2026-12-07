@@ -1,6 +1,7 @@
-import { ArrowUp } from 'lucide-react'
-import { GitHubIcon, LinkedInIcon } from './BrandIcons'
+import { Link } from 'react-router-dom'
+import { ArrowUp, Lock } from 'lucide-react'
 import { SITE_CONFIG } from '../data/profile'
+import { GitHubIcon, LinkedInIcon } from './BrandIcons'
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
@@ -41,6 +42,22 @@ export default function Footer() {
             <LinkedInIcon size={14} />
             <span>LinkedIn</span>
           </a>
+
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent('arya-open-consent'))}
+            className="text-xs text-[#929292] transition-colors hover:text-white"
+          >
+            Privacy
+          </button>
+
+          <Link
+            to="/admin"
+            className="inline-flex items-center gap-1 text-xs text-[#929292] transition-colors hover:text-white"
+          >
+            <Lock size={12} />
+            <span>Admin</span>
+          </Link>
 
           <button
             type="button"

@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, Check, Copy, FileText, Mail, Send } from 'lucide-react'
-import { GitHubIcon, LinkedInIcon } from './BrandIcons'
 import { SITE_CONFIG } from '../data/profile'
+import { trackConversionEvent } from '../lib/analytics'
+import { GitHubIcon, LinkedInIcon } from './BrandIcons'
 
 const ENQUIRY_TYPES = [
   'AI / ML Engineering Internship',
@@ -23,6 +24,7 @@ export default function Contact() {
   })
 
   const handleCopyEmail = async () => {
+    trackConversionEvent('contact_copy', { channel: 'email' })
     try {
       await navigator.clipboard.writeText(contact.email)
       setCopiedEmail(true)
@@ -44,6 +46,7 @@ export default function Contact() {
 
   const handleEnquirySubmit = (e) => {
     e.preventDefault()
+    trackConversionEvent('enquiry_submit', { enquiryType: formData.enquiryType })
     window.location.href = buildMailtoHref()
   }
 
@@ -201,7 +204,7 @@ export default function Contact() {
               </h3>
             </div>
 
-            <form onSubmit={handleEnquirySubmit} className="mt-6 space-y-5">
+            <form onSubmit={handleEnquirySubmit} data-clarity-mask="true" className="mt-6 space-y-5">
               <div>
                 <label
                   htmlFor="contact-name"
